@@ -1,17 +1,18 @@
 console.log("Hello from options");
-const inputName = document.getElementById("name-id")
-const saveBtn = document.getElementById('save-btn')
+const inputName = document.getElementById("name-id");
+const timeInput = document.getElementById("time-input");
+const saveBtn = document.getElementById("save-btn");
 
-saveBtn.addEventListener("click", ()=>{
-    console.log(inputName.value);
-    const name = inputName.value
-    chrome.storage.sync.set({
-        name,
-    }, ()=>{
-        console.log(`Name is set to local storage as:: ${name}`);
-    })
-})
+saveBtn.addEventListener("click", () => {
+  const name = inputName.value;
+  const notificationTime = timeInput.value;
+  chrome.storage.sync.set({
+    name,
+    notificationTime,
+  });
+});
 
-chrome.storage.sync.get(["name", "test"],(res)=>{
-    inputName.value = res.name ?? "???"
-})
+chrome.storage.sync.get(["name", "test", "notificationTime"], (res) => {
+  inputName.value = res.name ?? "???";
+  timeInput.value = res.notificationTime ?? 1000;
+});

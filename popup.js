@@ -1,18 +1,20 @@
 const timeElemet = document.getElementById("time");
 const nameElement = document.getElementById("name");
-const currentTime = new Date().toLocaleTimeString();
-timeElemet.textContent = `The time is : ${currentTime}`;
+const timerElement = document.getElementById("timer");
 
-chrome.action.setBadgeText(
-  {
-    text: "Time",
-  },
-  () => {
-    console.log("Finished setting badge text");
-  }
-);
+function updateTimeElements() {
+  chrome.storage.local.get(["timer"], (res) => {
+    const time = res.timer ?? 0;
+    timerElement.textContent = `Timer is at " ${time}`;
+  });
+  const currentTime = new Date().toLocaleTimeString();
+  timeElemet.textContent = `The time is : ${currentTime}`;
+}
 
-chrome.storage.sync.get(["name"], (res)=>{
-  const name = res.name ?? "???"
-  nameElement.textContent = `Your name is : ${res.name}`
-})
+updateTimeElements();
+setInterval(updateTimeElements, 1000);
+
+chrome.storage.sync.get(["name"], (res) => {
+  const name = res.name ?? "???";
+  nameElement.textContent = `Your name is : ${res.name}`;
+});
